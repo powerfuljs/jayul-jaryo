@@ -88,6 +88,11 @@ pre{margin:0;background:var(--code);color:var(--code-ink);font-family:var(--f-mo
 .row .ls a{font-size:12.5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
 @media (min-width:640px){.boxes{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:no-preference){.doc{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+.extra{display:flex;flex-direction:column;gap:2px;margin-top:6px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none}
+.extra:hover{background:var(--tint)}
+.extra .eb{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.extra b{font-family:var(--f-display);font-size:16px}
+.extra .ds{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -144,7 +149,8 @@ function index(){
   return `<div class="hero"><span class="eyebrow">세종 피지컬AI 거점학교 · 고등학교 15차시</span><h1>자율주행 차시 자료실</h1>
   <p class="sub">차시마다 교안, 학생 활동지, 보조 자료가 있습니다. PPT 차시 표지의 QR 코드로 바로 열 수 있습니다.</p></div>
   <div class="grid">${DATA.map(s=>`<div class="row"><span class="num">${s.n}</span><span class="tt">${esc(s.t)}</span>
-   <span class="ls">${KINDS.map(([k,l])=>`<a href="#s${pad(s.n)}-${k}">${l}</a>`).join('')}</span></div>`).join('')}</div>`;
+   <span class="ls">${KINDS.map(([k,l])=>`<a href="#s${pad(s.n)}-${k}">${l}</a>`).join('')}</span></div>`).join('')}</div>
+  <a class="extra" href="ponybot-go1/"><span class="eb">고1 · 12차시 · 🔒 입장 코드</span><b>피지컬AI 자율주행(포니봇) 수업 교안</b><span class="ds">마이크로비트·센서 규칙에서 손 모양 AI 모델, 자율주행 미션과 책임 토의까지</span></a>`;
 }
 function render(){
   const m = /^#s(\d\d)-(plan|sheet|ref)$/.exec(location.hash);
